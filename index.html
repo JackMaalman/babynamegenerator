@@ -1,160 +1,373 @@
-<html>
+<!DOCTYPE html>
+<html lang="nl">
 <head>
-<title>Baby Name Generator</title>
-<style>
-  body {
-    font-family: Arial, sans-serif;
-    background-color: #FFC0CB;
-    border: 6px double green;
-  }
-
-  button {
-    background-color: #4CAF50;
-    color: #fff;
-    padding: 50px 100px;
-    border: none;
-    border-radius: 60px;
-    cursor: pointer;
-  }
-
-  button:hover {
-    background-color: #3e8e41;
-  }
-
-  #name-display {
-    font-size: 24px;
-    font-weight: bold;
-    margin-top: 20px;
-  }
-
-  .footer {
-    position: fixed;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    background-color: #FFC0CB;
-    color: black;
-    text-align: center;
-    padding: 10px 0;
-  }
-
-  /* Stijlen voor mobiele apparaten */
-  @media (max-width: 600px) {
-    body {
-      border: 3px double green; /* Dunner rand op mobiele apparaten */
-    }
-
-    button {
-      padding: 20px 40px; /* Kleinere knop op mobiele apparaten */
-    }
-
-    #name-display {
-      font-size: 18px; /* Kleinere tekst op mobiele apparaten */
-    }
-
-    .footer {
-      padding: 5px 0; /* Dunner footer op mobiele apparaten */
-    }
-  }
-</style>
-
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baby Name Generator</title>
     <link rel="icon" type="image/x-icon" href="baby.jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --primary-dark: #5649c0;
+            --secondary: #a29bfe;
+            --accent: #fd79a8;
+            --light: #f8f9fa;
+            --dark: #2d3436;
+            --success: #00b894;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.15);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: var(--dark);
+            opacity: 0.8;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .baby-image-container {
+            margin-bottom: 30px;
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+
+        .baby-image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .generate-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 16px 48px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+        }
+
+        .generate-btn:active {
+            transform: translateY(1px);
+        }
+
+        .generate-btn .icon {
+            font-size: 1.3rem;
+        }
+
+        .name-display {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--primary);
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(108, 92, 231, 0.1), rgba(253, 121, 168, 0.1));
+            border-radius: var(--radius);
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .name-display::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--accent);
+            opacity: 0.3;
+            margin-right: 10px;
+        }
+
+        .name-display::after {
+            content: '"';
+            font-size: 4rem;
+            color: var(--accent);
+            opacity: 0.3;
+            margin-left: 10px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding: 20px;
+            text-align: center;
+            color: var(--dark);
+            opacity: 0.7;
+            font-size: 0.9rem;
+            animation: fadeIn 1s ease-out 0.8s both;
+        }
+
+        .footer h3 {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .pulse {
+            animation: pulse 0.5s ease-in-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .name-display {
+                font-size: 1.5rem;
+                padding: 15px;
+            }
+
+            .name-display::before,
+            .name-display::after {
+                font-size: 2.5rem;
+            }
+
+            .generate-btn {
+                padding: 14px 36px;
+                font-size: 1rem;
+            }
+
+            .card {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .name-display {
+                font-size: 1.3rem;
+            }
+
+            .name-display::before,
+            .name-display::after {
+                font-size: 2rem;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h1>genereer een naam voor uw kind</h1>
-  <div class="container">
-    <button id="generate-name">Generate Name</button>
-    <div id="name-display"></div>
-  </div>
-<img src="baby.jpeg" alt="goed">
- <p style="position: absolute; bottom: 0; left: 50%; transform: 
-<img src="hoi.png" alt="baby" hspace=1400>
+    <div class="container">
+        <div class="header">
+            <h1>Baby Name Generator</h1>
+            <p>Genereer een unieke naam voor je kind</p>
+        </div>
 
-  
-     <div class="footer">
-        <h3>Deze website is gemaakt door Jack Maalman</h3>
+        <div class="card">
+            <div class="baby-image-container">
+                <img src="baby.jpeg" alt="Baby">
+            </div>
+
+            <button class="generate-btn" id="generate-name">
+                <span class="icon">🎲</span>
+                <span>Genereer Naam</span>
+            </button>
+
+            <div class="name-display" id="name-display">
+                Klik op de knop om een naam te genereren
+            </div>
+        </div>
+
+        <div class="footer">
+            <h3>Gemaakt door Jack Maalman</h3>
+        </div>
     </div>
-  
-  <script>
-     const names = [
-      "John",
-      "Emily",
-      "Michael",
-      "Sarah",
-      "William",
-      "Olivia",
-      "James",
-      "Mia",
-      "Robert",
-      "Isabella",
-      "Jack Maalman",
-      "Luuk",
-      "Ethan",
-      "Lily",
-      "Noah",
-      "Ava",
-      "Logan",
-      "Sophia",
-      "Jackson",
-      "Charlotte",
-      "Gabriel",
-      "Abigail",
-      "Owen",
-      "Harper",
-      "Lucas",
-      "Evelyn",
-      "Puk",
-      "Lou",
-      "Billy",
-      "Emiel",
-      "Miel",
-      "Vince",
-      "Nora",
-      "Emma",
-      "Henk",
-      "Jaap",
-      "Karel",
-      "Tim",
-      "Lisa",
-      "Jenniffer",
-      "Kees",
-      "Klaas",
-      "Joep",
-      "Lot",
-      "Sam",
-      "Sem",
-      "dike papzak",
-      "Noël",
-      "Saar",
-      "Sophie",
-      "Noor",
-      "Tess",
-      "Luca",
-      "Liam",
-      "Bertje",
-      "Benjamin",
-      "Rozalie",
-      "Femke",
-      "Alvin",
-      "Collinda",
-      "Maaike",
-      "Trudie",
-      "Marjon",
-      "Denis",
-      "Lola",
-      "Ella",
-      // Add more names here!
-    ];
 
-    const nameDisplay = document.getElementById("name-display");
-    const generateButton = document.getElementById("generate-name");
+    <script>
+        const names = [
+            "John",
+            "Emily",
+            "Michael",
+            "Sarah",
+            "William",
+            "Olivia",
+            "James",
+            "Mia",
+            "Robert",
+            "Isabella",
+            "Jack Maalman",
+            "Luuk",
+            "Ethan",
+            "Lily",
+            "Noah",
+            "Ava",
+            "Logan",
+            "Sophia",
+            "Jackson",
+            "Charlotte",
+            "Gabriel",
+            "Abigail",
+            "Owen",
+            "Harper",
+            "Lucas",
+            "Evelyn",
+            "Puk",
+            "Lou",
+            "Billy",
+            "Emiel",
+            "Miel",
+            "Vince",
+            "Nora",
+            "Emma",
+            "Henk",
+            "Jaap",
+            "Karel",
+            "Tim",
+            "Lisa",
+            "Jenniffer",
+            "Kees",
+            "Klaas",
+            "Joep",
+            "Lot",
+            "Sam",
+            "Sem",
+            "Dike Papzak",
+            "Noël",
+            "Saar",
+            "Sophie",
+            "Noor",
+            "Tess",
+            "Luca",
+            "Liam",
+            "Bertje",
+            "Benjamin",
+            "Rozalie",
+            "Femke",
+            "Alvin",
+            "Collinda",
+            "Maaike",
+            "Trudie",
+            "Marjon",
+            "Denis",
+            "Lola",
+            "Ella"
+        ];
 
-    generateButton.addEventListener("click", () => {
-      const randomIndex = Math.floor(Math.random() * names.length);
-      const randomName = names[randomIndex];
-      nameDisplay.textContent = `De naam van uw kind is  ${randomName}!`;
-    });// Same JavaScript code as before
-  </script>
+        const nameDisplay = document.getElementById("name-display");
+        const generateButton = document.getElementById("generate-name");
+
+        generateButton.addEventListener("click", () => {
+            // Add pulse animation
+            generateButton.classList.add("pulse");
+            setTimeout(() => {
+                generateButton.classList.remove("pulse");
+            }, 500);
+
+            // Generate random name
+            const randomIndex = Math.floor(Math.random() * names.length);
+            const randomName = names[randomIndex];
+            
+            // Update display with animation
+            nameDisplay.style.opacity = "0";
+            setTimeout(() => {
+                nameDisplay.textContent = randomName;
+                nameDisplay.style.opacity = "1";
+            }, 200);
+        });
+    </script>
 </body>
 </html>
